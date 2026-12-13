@@ -263,6 +263,15 @@ class WriterClaimTests(unittest.TestCase):
                     outside,
                     target_is_directory=True,
                 )
+                if sys.platform.startswith("linux"):
+                    descriptor_path = Path(database)
+                    self.assertEqual(descriptor_path.parent, Path("/dev/fd"))
+                    self.assertTrue(
+                        os.path.samefile(
+                            descriptor_path,
+                            displaced / "catalog.sqlite3",
+                        )
+                    )
                 return real_connect(database, *args, **kwargs)
 
             with (

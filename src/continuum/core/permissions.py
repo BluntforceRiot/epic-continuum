@@ -1432,11 +1432,7 @@ def pin_secure_file_beneath(
                 os.fchmod(descriptor, PRIVATE_FILE_MODE)
             except (AttributeError, OSError):
                 pass
-            descriptor_root = (
-                Path("/proc/self/fd")
-                if sys.platform.startswith("linux")
-                else Path("/dev/fd")
-            )
+            descriptor_root = Path("/dev/fd")
             if not descriptor_root.is_dir():
                 raise OSError(
                     errno.ENOTSUP,

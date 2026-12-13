@@ -29,3 +29,10 @@ else:
         __version__ = version("epic-continuum-memory")
     except PackageNotFoundError:
         __version__ = "0+unknown"
+
+
+def register(ctx):
+    """Hermes Market entry point when this package is installed as a plugin."""
+    from .integrations.hermes_market import register_hooks
+
+    register_hooks(ctx)

@@ -36,7 +36,10 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 continuum = [
+  "LICENSE",
+  "README.md",
   "config.default.json",
+  "plugin.yaml",
   "assets/RELEASE_PROVENANCE.json",
   "core/schema.sql",
   "assets/hermes/epic_continuum/plugin.yaml",
